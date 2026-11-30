@@ -25,9 +25,10 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Check crude oil and send alert if needed
-        run: python crude_oil_alert.py
+        run: python crude_oil_alert_with_summary.py
         env:
           EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           THRESHOLD: ${{ github.event.inputs.threshold || '3' }}
